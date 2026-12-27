@@ -12,42 +12,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eae7de;
-    --island:#fffefa;
-    --island-2:#f4f1e8;
-    --ink:#24221d;
-    --muted:#5c584e;
-    --line:#d8d2c3;
-    --green:#2f5d3a;
-    --green-soft:#e3ecdf;
-    --brown:#7a5230;
-    --brown-soft:#f0e6d8;
-    --btn-bg:#24221d;
+    --bg:#e7e3ef;
+    --island:#fdfcfa;
+    --island-2:#f1edf6;
+    --ink:#2a2433;
+    --muted:#5d556b;
+    --line:#d5cddf;
+    --green:#5b3a6e;
+    --green-soft:#ece3f2;
+    --brown:#855c12;
+    --brown-soft:#f6ecd4;
+    --btn-bg:#2a2433;
     --btn-ink:#ffffff;
-    --banner-bg:#2f5d3a;
+    --banner-bg:#4a2f5c;
     --banner-ink:#ffffff;
-    --placeholder-bg:#f1ede1;
-    --focus:#2f5d3a;
-    --shadow:0 1px 2px rgba(36,34,29,.06), 0 10px 28px rgba(36,34,29,.05);
+    --placeholder-bg:#f1ecf5;
+    --focus:#5b3a6e;
+    --shadow:0 1px 2px rgba(42,36,51,.06), 0 10px 28px rgba(42,36,51,.06);
     color-scheme:light;
   }
   html[data-theme="dark"]{
-    --bg:#101114;
-    --island:#1d1f24;
-    --island-2:#23262c;
-    --ink:#f2f0e9;
-    --muted:#c6c2b6;
-    --line:#363a41;
-    --green:#9cc7a8;
-    --green-soft:#22352a;
-    --brown:#d3ab7d;
-    --brown-soft:#332a20;
+    --bg:#141118;
+    --island:#211c29;
+    --island-2:#282134;
+    --ink:#f3eff8;
+    --muted:#c9c0d6;
+    --line:#3d344c;
+    --green:#cda9e6;
+    --green-soft:#342747;
+    --brown:#e0b96a;
+    --brown-soft:#3a2f1c;
     --btn-bg:#ffffff;
-    --btn-ink:#17181c;
-    --banner-bg:#22352a;
-    --banner-ink:#eef3ec;
-    --placeholder-bg:#26292f;
-    --focus:#9cc7a8;
+    --btn-ink:#1d1826;
+    --banner-bg:#342747;
+    --banner-ink:#f3eff8;
+    --placeholder-bg:#282134;
+    --focus:#cda9e6;
     --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.28);
     color-scheme:dark;
   }
@@ -97,16 +97,15 @@
   .icon-btn:hover{background:var(--island-2)}
   nav.main{display:none; border-top:1px solid var(--line); background:var(--island)}
   nav.main.open{display:block}
-  nav.main ul{list-style:none; margin:0; padding:10px 0 14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:4px 14px}
-  nav.main button{width:100%; text-align:left; min-height:46px; padding:10px 12px; border:0; border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:1.02rem; cursor:pointer}
+  nav.main ul{list-style:none; margin:0; padding:8px 0 12px; display:flex; flex-wrap:wrap; gap:2px 6px}
+  nav.main button{min-height:46px; padding:10px 14px; border:0; border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:1.02rem; cursor:pointer}
   nav.main button:hover{background:var(--island-2)}
-  nav.main button[aria-current="page"]{background:var(--green-soft); font-weight:700; box-shadow:inset 3px 0 0 var(--green)}
-  nav.main .nav-note{display:block; font-size:.86rem; color:var(--muted); font-weight:400; margin-top:1px}
+  nav.main button[aria-current="page"]{background:var(--green-soft); font-weight:700; box-shadow:inset 0 -3px 0 var(--green)}
 
   main{padding:26px 0 8px}
   .page{display:none}
   .page.active{display:block}
-  .island{background:var(--island); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:clamp(22px, 4vw, 40px); margin-bottom:22px}
+  .island{background:var(--island); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); padding:clamp(22px, 4vw, 40px); margin-bottom:22px}
   .island.tinted{background:var(--island-2)}
   .eyebrow{color:var(--brown); font-weight:700; font-size:.95rem; margin:0 0 8px}
   .lede{font-size:1.14rem; color:var(--ink); max-width:44em}
@@ -230,7 +229,8 @@
     .program{grid-template-columns:1fr; gap:12px}
     .photo-ph.tall{min-height:240px}
     .hero-actions .btn{flex:1 1 auto}
-    nav.main ul{grid-template-columns:1fr}
+    nav.main li{flex:1 1 42%}
+    nav.main button{width:100%; text-align:left}
   }
 </style>
 </head>
@@ -266,14 +266,14 @@
   <nav class="main" id="mainNav" aria-label="Site pages">
     <div class="wrap">
       <ul>
-        <li><button type="button" data-goto="home" aria-current="page">Home<span class="nav-note">Mission and recent work</span></button></li>
-        <li><button type="button" data-goto="story">Jim's Story<span class="nav-note">About Jim, Amy, and the board</span></button></li>
-        <li><button type="button" data-goto="programs">Programs<span class="nav-note">Books, scholarships, tutoring, grief library</span></button></li>
-        <li><button type="button" data-goto="donate">Donate<span class="nav-note">Every giving path in one place</span></button></li>
-        <li><button type="button" data-goto="involved">Get Involved<span class="nav-note">Book drives, sorting, tutoring</span></button></li>
-        <li><button type="button" data-goto="faq">FAQ<span class="nav-note">Common questions, plain answers</span></button></li>
-        <li><button type="button" data-goto="contact">Contact<span class="nav-note">Email, mail, and Instagram</span></button></li>
-        <li><button type="button" data-goto="prototype-notes">Prototype Notes<span class="nav-note">For review, what changed and why</span></button></li>
+        <li><button type="button" data-goto="home" aria-current="page">Home</button></li>
+        <li><button type="button" data-goto="story">Jim's Story</button></li>
+        <li><button type="button" data-goto="programs">Programs</button></li>
+        <li><button type="button" data-goto="donate">Donate</button></li>
+        <li><button type="button" data-goto="involved">Get Involved</button></li>
+        <li><button type="button" data-goto="faq">FAQ</button></li>
+        <li><button type="button" data-goto="contact">Contact</button></li>
+        <li><button type="button" data-goto="prototype-notes">Prototype Notes</button></li>
       </ul>
     </div>
   </nav>
