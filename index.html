@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Jim's Books, Inc. - Prototype</title>
+<meta name="description" content="Prototype website concept for Jim's Books, Inc., a registered nonprofit in Basking Ridge, New Jersey, encouraging literacy through book grants, scholarships, and tutoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eae7de;
+    --island:#fffefa;
+    --island-2:#f4f1e8;
+    --ink:#24221d;
+    --muted:#5c584e;
+    --line:#d8d2c3;
+    --green:#2f5d3a;
+    --green-soft:#e3ecdf;
+    --brown:#7a5230;
+    --brown-soft:#f0e6d8;
+    --btn-bg:#24221d;
+    --btn-ink:#ffffff;
+    --banner-bg:#2f5d3a;
+    --banner-ink:#ffffff;
+    --placeholder-bg:#f1ede1;
+    --focus:#2f5d3a;
+    --shadow:0 1px 2px rgba(36,34,29,.06), 0 10px 28px rgba(36,34,29,.05);
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#101114;
+    --island:#1d1f24;
+    --island-2:#23262c;
+    --ink:#f2f0e9;
+    --muted:#c6c2b6;
+    --line:#363a41;
+    --green:#9cc7a8;
+    --green-soft:#22352a;
+    --brown:#d3ab7d;
+    --brown-soft:#332a20;
+    --btn-bg:#ffffff;
+    --btn-ink:#17181c;
+    --banner-bg:#22352a;
+    --banner-ink:#eef3ec;
+    --placeholder-bg:#26292f;
+    --focus:#9cc7a8;
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3{font-family:"Lora", Georgia, "Times New Roman", serif; color:var(--ink); line-height:1.22; margin:0 0 .5em; font-weight:600}
+  h1{font-size:clamp(2rem, 5.2vw, 3.15rem); letter-spacing:-.01em}
+  h2{font-size:clamp(1.5rem, 3.4vw, 2.05rem)}
+  h3{font-size:1.22rem}
+  p{margin:0 0 1em}
+  a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--green); text-decoration-thickness:2px; text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--brown)}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--btn-bg); color:var(--btn-ink); padding:10px 16px; z-index:60}
+  .skip:focus{left:12px; top:12px}
+
+  /* Prototype banner */
+  .banner{background:var(--banner-bg); color:var(--banner-ink); font-size:.94rem}
+  .banner .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; justify-content:space-between; padding-top:9px; padding-bottom:9px}
+  .banner p{margin:0}
+  .banner a{color:var(--banner-ink); text-decoration-color:currentColor; font-weight:600; padding:4px 2px}
+
+  /* Header */
+  header.site{position:sticky; top:0; z-index:50; background:var(--island); border-bottom:1px solid var(--line)}
+  .header-bar{display:flex; align-items:center; gap:12px; padding-top:12px; padding-bottom:12px}
+  .wordmark{display:flex; align-items:center; gap:11px; text-decoration:none; margin-right:auto; min-height:44px}
+  .wordmark .mark{flex:0 0 auto; width:42px; height:42px; border:1.5px solid var(--green); border-radius:6px; display:grid; place-items:center; background:var(--green-soft)}
+  .wordmark .name{font-family:"Lora", Georgia, serif; font-size:1.42rem; font-weight:700; line-height:1.1; color:var(--ink)}
+  .wordmark .sub{display:block; font-family:"Source Sans 3", Arial, sans-serif; font-size:.8rem; font-weight:400; color:var(--muted); margin-top:1px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 20px; border-radius:7px; border:1.5px solid var(--btn-bg); background:var(--btn-bg); color:var(--btn-ink); font:inherit; font-weight:700; font-size:1rem; text-decoration:none; cursor:pointer; transition:background .15s ease, color .15s ease}
+  .btn:hover{opacity:.88}
+  .btn.secondary{background:transparent; color:var(--ink); border-color:var(--ink)}
+  .btn.secondary:hover{background:var(--island-2); opacity:1}
+  .btn.small{min-height:42px; padding:8px 15px; font-size:.95rem}
+  .icon-btn{display:inline-flex; align-items:center; gap:8px; min-height:44px; min-width:44px; padding:9px 13px; border-radius:7px; border:1.5px solid var(--line); background:var(--island); color:var(--ink); font:inherit; font-weight:600; font-size:.95rem; cursor:pointer}
+  .icon-btn:hover{background:var(--island-2)}
+  nav.main{display:none; border-top:1px solid var(--line); background:var(--island)}
+  nav.main.open{display:block}
+  nav.main ul{list-style:none; margin:0; padding:10px 0 14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:4px 14px}
+  nav.main button{width:100%; text-align:left; min-height:46px; padding:10px 12px; border:0; border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:1.02rem; cursor:pointer}
+  nav.main button:hover{background:var(--island-2)}
+  nav.main button[aria-current="page"]{background:var(--green-soft); font-weight:700; box-shadow:inset 3px 0 0 var(--green)}
+  nav.main .nav-note{display:block; font-size:.86rem; color:var(--muted); font-weight:400; margin-top:1px}
+
+  main{padding:26px 0 8px}
+  .page{display:none}
+  .page.active{display:block}
+  .island{background:var(--island); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:clamp(22px, 4vw, 40px); margin-bottom:22px}
+  .island.tinted{background:var(--island-2)}
+  .eyebrow{color:var(--brown); font-weight:700; font-size:.95rem; margin:0 0 8px}
+  .lede{font-size:1.14rem; color:var(--ink); max-width:44em}
+  .muted{color:var(--muted)}
+  .rule{width:52px; height:3px; background:var(--green); border-radius:2px; margin:14px 0 18px}
+
+  .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(20px, 4vw, 44px); align-items:center}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 18px}
+  .fact-row{display:flex; flex-wrap:wrap; gap:8px 10px; margin:0; padding:0; list-style:none}
+  .fact-row li{background:var(--green-soft); color:var(--ink); border-radius:6px; padding:6px 11px; font-size:.92rem; font-weight:600}
+
+  .photo-ph{background:var(--placeholder-bg); border:1.5px dashed var(--brown); border-radius:10px; padding:22px; text-align:center; color:var(--muted); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:240px}
+  .photo-ph.tall{min-height:340px}
+  .photo-ph .ph-label{font-weight:700; color:var(--ink); font-size:.92rem}
+  .photo-ph p{margin:0; font-size:.93rem; max-width:30em}
+  .photo-ph svg{opacity:.75}
+
+  .cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px}
+  .card{background:var(--island-2); border:1px solid var(--line); border-radius:11px; padding:22px}
+  .card .card-icon{width:44px; height:44px; border-radius:7px; background:var(--green-soft); display:grid; place-items:center; margin-bottom:13px}
+  .card h3{margin-bottom:.35em}
+  .card p{color:var(--muted); margin-bottom:.8em}
+  .card a{font-weight:700}
+  .text-link{background:none; border:0; padding:6px 2px; font:inherit; font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--green); text-decoration-thickness:2px; text-underline-offset:3px; cursor:pointer; min-height:40px}
+  .text-link:hover{text-decoration-color:var(--brown)}
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px, 4vw, 42px); align-items:start}
+  .activity{list-style:none; margin:18px 0 0; padding:0}
+  .activity li{display:grid; grid-template-columns:118px 1fr; gap:16px; padding:15px 0; border-top:1px solid var(--line)}
+  .activity li:first-child{border-top:0; padding-top:4px}
+  .activity .when{font-weight:700; color:var(--brown); font-size:.95rem; padding-top:2px}
+  .activity p{margin:0}
+  .activity .what{font-weight:700}
+
+  .cta-band{display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; justify-content:space-between}
+  .cta-band h2{margin-bottom:.25em}
+  .cta-band p{margin:0; max-width:36em; color:var(--muted)}
+
+  .board{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px}
+  .person{background:var(--island-2); border:1px solid var(--line); border-radius:11px; padding:20px}
+  .person .initials{width:46px; height:46px; border-radius:50%; background:var(--green-soft); color:var(--green); display:grid; place-items:center; font-family:"Lora", Georgia, serif; font-weight:700; font-size:1.02rem; margin-bottom:12px}
+  html[data-theme="dark"] .person .initials{color:var(--green)}
+  .person h3{font-size:1.1rem; margin-bottom:2px}
+  .person .role{color:var(--brown); font-weight:700; font-size:.92rem; margin:0 0 8px}
+  .person p{color:var(--muted); margin:0; font-size:.97rem}
+
+  .program{display:grid; grid-template-columns:64px 1fr; gap:20px}
+  .program .num{font-family:"Lora", Georgia, serif; font-size:1.7rem; font-weight:700; color:var(--green); border:1.5px solid var(--green); border-radius:50%; width:56px; height:56px; display:grid; place-items:center}
+  .program ul{margin:0 0 1em; padding-left:1.2em}
+  .program li{margin-bottom:.4em}
+  .place-tags{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; padding:0; list-style:none}
+  .place-tags li{background:var(--brown-soft); border-radius:6px; padding:6px 11px; font-size:.92rem; font-weight:600}
+
+  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px}
+  .step{background:var(--island-2); border:1px solid var(--line); border-radius:11px; padding:22px}
+  .step .step-num{font-weight:700; color:var(--brown); margin:0 0 6px; font-size:.95rem}
+  .step p{color:var(--muted)}
+  .give-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px}
+  .give-card{border:1px solid var(--line); border-radius:11px; padding:24px; background:var(--island)}
+  .give-card p{color:var(--muted)}
+  .give-card .btn{margin-top:6px}
+  .paypal-ph{background:var(--placeholder-bg); border:1.5px dashed var(--brown); border-radius:10px; padding:20px; text-align:center; margin:14px 0}
+  .paypal-ph .ph-label{font-weight:700; color:var(--ink)}
+  .paypal-ph p{margin:6px 0 0; font-size:.93rem}
+  .qr-box{width:132px; height:132px; margin:12px auto 4px; border:1.5px solid var(--line); border-radius:8px; background:var(--island); display:grid; place-items:center; color:var(--muted); font-size:.85rem; font-weight:700; padding:10px}
+  address{font-style:normal; line-height:1.65}
+  .direct-list{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:16px 0 0; padding:0; list-style:none}
+  .direct-list li{background:var(--green-soft); border-radius:8px; padding:14px 16px; font-weight:600}
+  .tax-note{border-top:1px solid var(--line); padding-top:16px; margin-top:20px; color:var(--muted); font-size:.97rem}
+
+  .involve-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px}
+  .involve-card{background:var(--island-2); border:1px solid var(--line); border-radius:11px; padding:24px}
+  .involve-card p{color:var(--muted)}
+  .involve-card ul{margin:0 0 1em; padding-left:1.2em; color:var(--muted)}
+  .involve-card li{margin-bottom:.35em}
+
+  .faq details{border-top:1px solid var(--line); padding:6px 0}
+  .faq details:first-of-type{border-top:0}
+  .faq summary{cursor:pointer; font-weight:700; font-size:1.06rem; padding:12px 4px; min-height:46px; list-style-position:outside}
+  .faq summary:hover{color:var(--green)}
+  .faq .answer{padding:0 4px 14px; color:var(--muted); max-width:46em}
+  .faq .answer p:last-child{margin-bottom:0}
+
+  .contact-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px}
+  .contact-card{background:var(--island-2); border:1px solid var(--line); border-radius:11px; padding:22px}
+  .contact-card p{color:var(--muted); margin-bottom:.6em}
+  .contact-card a{font-weight:700; overflow-wrap:anywhere}
+
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px}
+  .compare .col{border:1px solid var(--line); border-radius:11px; padding:22px; background:var(--island-2)}
+  .compare ul{margin:0; padding-left:1.2em}
+  .compare li{margin-bottom:.55em}
+  .compare li:last-child{margin-bottom:0}
+
+  footer.site{margin-top:30px; background:var(--island); border-top:1px solid var(--line)}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:26px; padding-top:34px; padding-bottom:26px}
+  footer.site h3{font-size:1.05rem; margin-bottom:.6em}
+  footer.site p, footer.site li{color:var(--muted); font-size:.97rem}
+  footer.site ul{list-style:none; margin:0; padding:0}
+  footer.site li{margin-bottom:4px}
+  .footer-link{background:none; border:0; padding:6px 2px; font:inherit; color:var(--ink); text-decoration:underline; text-decoration-color:var(--green); text-decoration-thickness:2px; text-underline-offset:3px; cursor:pointer; min-height:38px; text-align:left}
+  .footer-bottom{border-top:1px solid var(--line); padding-top:16px; padding-bottom:22px; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; color:var(--muted); font-size:.92rem}
+  .footer-bottom p{margin:0}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr}
+    .cards, .board, .steps, .contact-grid{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .wrap{padding:0 14px}
+    .wordmark .sub{display:none}
+    .wordmark .name{font-size:1.22rem}
+    .header-bar{gap:8px}
+    .icon-btn .btn-text{display:none}
+    .icon-btn{padding:9px 11px}
+    .btn.header-donate{padding:10px 14px}
+    .cards, .board, .steps, .contact-grid, .split, .give-grid, .involve-grid, .compare, .footer-grid{grid-template-columns:1fr}
+    .activity li{grid-template-columns:1fr; gap:3px}
+    .program{grid-template-columns:1fr; gap:12px}
+    .photo-ph.tall{min-height:240px}
+    .hero-actions .btn{flex:1 1 auto}
+    nav.main ul{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="wrap">
+    <p><strong>Prototype concept for review.</strong> This is not the official Jim's Books site yet. Photos and the logo are placeholders to swap with their own.</p>
+    <a href="#prototype-notes" data-goto="prototype-notes">What this prototype changes</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-bar">
+    <a class="wordmark" href="#home" data-goto="home" aria-label="Jim's Books, go to home page">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--green)"><path d="M12 5.5C10.6 4.2 8.6 3.5 5.5 3.5H4v15h1.5c3.1 0 5.1.7 6.5 2 1.4-1.3 3.4-2 6.5-2H20v-15h-1.5c-3.1 0-5.1.7-6.5 2z"/><path d="M12 5.5v15"/></svg>
+      </span>
+      <span>
+        <span class="name">Jim's Books</span>
+        <span class="sub">Placeholder wordmark, official logo goes here</span>
+      </span>
+    </a>
+    <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2z"/></svg>
+      <span class="btn-text" id="themeLabel">Dark mode</span>
+    </button>
+    <button class="btn small header-donate" type="button" data-goto="donate">Donate</button>
+    <button class="icon-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open site menu">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="btn-text">Menu</span>
+    </button>
+  </div>
+  <nav class="main" id="mainNav" aria-label="Site pages">
+    <div class="wrap">
+      <ul>
+        <li><button type="button" data-goto="home" aria-current="page">Home<span class="nav-note">Mission and recent work</span></button></li>
+        <li><button type="button" data-goto="story">Jim's Story<span class="nav-note">About Jim, Amy, and the board</span></button></li>
+        <li><button type="button" data-goto="programs">Programs<span class="nav-note">Books, scholarships, tutoring, grief library</span></button></li>
+        <li><button type="button" data-goto="donate">Donate<span class="nav-note">Every giving path in one place</span></button></li>
+        <li><button type="button" data-goto="involved">Get Involved<span class="nav-note">Book drives, sorting, tutoring</span></button></li>
+        <li><button type="button" data-goto="faq">FAQ<span class="nav-note">Common questions, plain answers</span></button></li>
+        <li><button type="button" data-goto="contact">Contact<span class="nav-note">Email, mail, and Instagram</span></button></li>
+        <li><button type="button" data-goto="prototype-notes">Prototype Notes<span class="nav-note">For review, what changed and why</span></button></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<!-- HOME -->
+<section class="page active" id="page-home" aria-labelledby="home-heading">
+  <div class="island">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Jim's Books, Inc., Basking Ridge, New Jersey</p>
+        <h1 id="home-heading" tabindex="-1">Books in children's hands, in memory of Jim.</h1>
+        <p class="lede">Jim's Books encourages literacy by providing book grants, scholarships, and tutoring for children and students. It was founded by Amy Nagle in memory of her son Jim, who was working toward becoming a Language Arts teacher.</p>
+        <div class="hero-actions">
+          <button class="btn" type="button" data-goto="donate">Donate</button>
+          <button class="btn secondary" type="button" data-goto="involved">Volunteer or host a drive</button>
+        </div>
+        <ul class="fact-row">
+          <li>Registered nonprofit in New Jersey, 2025</li>
+          <li>Monthly distributions in Elizabeth and Morristown</li>
+          <li>Teacher scholarships coming spring 2027</li>
+        </ul>
+      </div>
+      <div class="photo-ph tall" role="img" aria-label="Photo placeholder: a warm photo of a book distribution or book sorting day goes here">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>
+        <span class="ph-label">Photo placeholder</span>
+        <p>A warm photo from a book distribution or a book sorting day goes here, supplied by Jim's Books.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="island">
+    <p class="eyebrow">What we do</p>
+    <h2>Three ways your support reaches readers</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Every program grows out of the same idea: a child or student with the right book, and someone in their corner, can go further.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--green)"><path d="M12 5.5C10.6 4.2 8.6 3.5 5.5 3.5H4v15h1.5c3.1 0 5.1.7 6.5 2 1.4-1.3 3.4-2 6.5-2H20v-15h-1.5c-3.1 0-5.1.7-6.5 2z"/><path d="M12 5.5v15"/></svg></div>
+        <h3>Book grants and distributions</h3>
+        <p>Monthly book distributions at St. Joseph's Social Service Center in Elizabeth and the Interfaith Food Pantry in Morristown, plus book grants to food banks and shelters in New Jersey and Columbus, Ohio.</p>
+        <button class="text-link" type="button" data-goto="programs">See how books reach families</button>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--green)"><path d="M12 4L2.5 8.5 12 13l9.5-4.5L12 4z"/><path d="M6.5 10.8V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5.2"/><path d="M21.5 8.5V15"/></svg></div>
+        <h3>Teacher scholarships</h3>
+        <p>A $1,000 teacher scholarship established in honor of Jim Nagle at Montclair State University in New Jersey and Capital University in Columbus, Ohio, to be awarded in spring 2027.</p>
+        <button class="text-link" type="button" data-goto="programs">About the scholarships</button>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--green)"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 15.2c2.3.2 4 1.8 4.5 4.8"/></svg></div>
+        <h3>Tutoring and mentorship</h3>
+        <p>Volunteer tutors help students work toward their GED or ASVAB, and a Zoom career mentorship program, led by Vice President Kathleen Nagle, connects students with working professionals.</p>
+        <button class="text-link" type="button" data-goto="programs">About tutoring and mentorship</button>
+      </article>
+    </div>
+    <p style="margin-top:18px" class="muted">Jim's Books also supplies grief books through a lending library in partnership with Imagine a Center for Coping and Loss. <button class="text-link" type="button" data-goto="programs">Read about all four programs</button></p>
+  </div>
+
+  <div class="island">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Recent activity</p>
+        <h2>A busy fall of book drives</h2>
+        <div class="rule" aria-hidden="true"></div>
+        <p>Neighbors, students, and local businesses spent fall 2026 collecting books for Jim's Books. Drives like these keep the monthly distributions stocked.</p>
+        <ul class="activity">
+          <li>
+            <span class="when">Fall 2026</span>
+            <p><span class="what">Peck School, Morristown.</span> An 8th grader ran a book drive as a capstone project.</p>
+          </li>
+          <li>
+            <span class="when">Fall 2026</span>
+            <p><span class="what">New Providence Middle School.</span> The Student Services Club held a school-wide drive.</p>
+          </li>
+          <li>
+            <span class="when">Fall 2026</span>
+            <p><span class="what">White Horse Coffee and Creamery, Jenkintown, PA.</span> Darcy Moore hosted a drop-off at the coffee shop.</p>
+          </li>
+          <li>
+            <span class="when">Fall 2026</span>
+            <p><span class="what">Morris Township.</span> Emily Lewek hosted a neighborhood drive.</p>
+          </li>
+          <li>
+            <span class="when">November 2026</span>
+            <p><span class="what">Holiday Toy Drive.</span> Jim's Books promoted a holiday toy drive with St. Joseph's Social Service Center in Elizabeth, with gifts due December 11.</p>
+          </li>
+          <li>
+            <span class="when">June 7, 2026</span>
+            <p><span class="what">Book Sorting Party.</span> Volunteers gathered on a Sunday to sort donated books for distribution.</p>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="photo-ph" role="img" aria-label="Photo placeholder: volunteers sorting donated books at a book sorting party goes here">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>
+          <span class="ph-label">Photo placeholder</span>
+          <p>Volunteers sorting donated books at a Book Sorting Party goes here.</p>
+        </div>
+        <div class="photo-ph" style="margin-top:18px" role="img" aria-label="Photo placeholder: a school or neighborhood book drive collection box goes here">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>
+          <span class="ph-label">Photo placeholder</span>
+          <p>A school or neighborhood book drive, with its collection box filling up, goes here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="island tinted">
+    <div class="cta-band">
+      <div>
+        <h2>Help put the next book in a child's hands</h2>
+        <p>Give through PayPal, by mail, or through the Amazon Wish List of new children's books. Or host a drive, sort books, tutor, or mentor.</p>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <button class="btn" type="button" data-goto="donate">Donate</button>
+        <button class="btn secondary" type="button" data-goto="involved">Get involved</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JIM'S STORY -->
+<section class="page" id="page-story" aria-labelledby="story-heading">
+  <div class="island">
+    <p class="eyebrow">Jim's Story</p>
+    <h1 id="story-heading" tabindex="-1">Founded in memory of Jim</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="split">
+      <div>
+        <p class="lede">Jim's Books, Inc. was founded by Amy Nagle in memory of her son, James Denton Nagle, known to everyone as Jim.</p>
+        <p>Jim passed away in April 2020 in Columbus, Ohio, at age 24. He was working on becoming a Language Arts teacher for middle and high school students, the kind of teacher who puts the right book in a student's hands at the right moment.</p>
+        <p>Amy knows that work from the inside. She is a school library media specialist in New Jersey for grades 7 to 12, and before that she worked as an elementary school librarian and a public librarian. Books, and the children who need them, have been her life's work.</p>
+        <p>Jim's Books was registered as a nonprofit corporation in New Jersey in 2025. Its mission is to encourage literacy by providing scholarships, tutoring, and book grants for children, carrying forward the teaching Jim was preparing to do.</p>
+        <p>That mission now reaches from Basking Ridge to Elizabeth and Morristown, and back to Columbus, Ohio, where Jim lived and studied. Monthly book distributions, teacher scholarships at Montclair State University and Capital University, tutoring and mentorship, and a grief book lending library all grow from the same root: Jim's love of reading, and Amy's determination that it keep helping other people's children.</p>
+      </div>
+      <div>
+        <div class="photo-ph tall" role="img" aria-label="Photo placeholder: a favorite photo of Jim Nagle, chosen by the family, goes here">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>
+          <span class="ph-label">Photo placeholder</span>
+          <p>A favorite photo of Jim, chosen by the family, goes here.</p>
+        </div>
+        <div class="photo-ph" style="margin-top:18px" role="img" aria-label="Photo placeholder: Amy Nagle in a school library goes here">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>
+          <span class="ph-label">Photo placeholder</span>
+          <p>Amy Nagle in a school library goes here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="island">
+    <p class="eyebrow">The board</p>
+    <h2>People who knew Jim, and people who know books</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">The board brings together family, educators, and librarians from New Jersey, Pennsylvania, and Ohio.</p>
+    <div class="board">
+      <article class="person">
+        <div class="initials" aria-hidden="true">AN</div>
+        <h3>Amelia (Amy) Nagle</h3>
+        <p class="role">President and founder</p>
+        <p>School library media specialist in New Jersey for grades 7 to 12, previously an elementary school librarian and a public librarian. She founded Jim's Books in memory of her son Jim.</p>
+      </article>
+      <article class="person">
+        <div class="initials" aria-hidden="true">KN</div>
+        <h3>Kathleen Nagle</h3>
+        <p class="role">Vice President</p>
+        <p>Jim's sister. A Rutgers graduate from 2019 who majored in Human Resources Management with a minor in Social Justice, now a Talent Acquisition Specialist. She leads the Zoom career mentorship program.</p>
+      </article>
+      <article class="person">
+        <div class="initials" aria-hidden="true">CD</div>
+        <h3>Dr. Cheryl Conrad DoBroka</h3>
+        <p class="role">Board member</p>
+        <p>Professor Emeritus at Capital University in Columbus, Ohio, and a 35 year English educator.</p>
+      </article>
+      <article class="person">
+        <div class="initials" aria-hidden="true">ED</div>
+        <h3>Eileen Denton</h3>
+        <p class="role">Board member</p>
+        <p>An education and library science background, and Youth Services Librarian in Lafayette Hill, Pennsylvania.</p>
+      </article>
+      <article class="person">
+        <div class="initials" aria-hidden="true">CT</div>
+        <h3>Chad Thatcher</h3>
+        <p class="role">Board member</p>
+        <p>A reading instruction specialist who had Jim as his student teacher.</p>
+      </article>
+      <article class="person">
+        <div class="initials" aria-hidden="true">MF</div>
+        <h3>Matt Foster</h3>
+        <p class="role">Board member</p>
+        <p>An electrical engineer who met Jim at Ohio State through the ski team.</p>
+      </article>
+    </div>
+    <p class="muted" style="margin-top:18px">Headshots can replace the initials above once the board shares photos they would like used.</p>
+  </div>
+
+  <div class="island tinted">
+    <div class="cta-band">
+      <div>
+        <h2>Carry Jim's work forward</h2>
+        <p>A gift of any size helps stock the next distribution, fund the next scholarship, or support a student working toward a goal.</p>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <button class="btn" type="button" data-goto="donate">Donate</button>
+        <button class="btn secondary" type="button" data-goto="programs">See the programs</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="page" id="page-programs" aria-labelledby="programs-heading">
+  <div class="island">
+    <p class="eyebrow">Programs</p>
+    <h1 id="programs-heading" tabindex="-1">Four programs, one mission</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Jim's Books encourages literacy by providing scholarships, tutoring, and book grants for children. Here is how that mission takes shape, month by month.</p>
+  </div>
+
+  <div class="island">
+    <div class="program">
+      <div class="num" aria-hidden="true">1</div>
+      <div>
+        <h2>Book grants and monthly distributions</h2>
+        <p>Books collected through drives and donations go directly to families. Jim's Books distributes books monthly at two partner sites, and provides book grants to food banks and shelters further afield.</p>
+        <ul>
+          <li><strong>St. Joseph's Social Service Center in Elizabeth</strong>, monthly distribution.</li>
+          <li><strong>Interfaith Food Pantry in Morristown</strong>, monthly distribution.</li>
+          <li><strong>Book grants</strong> to food banks and shelters in New Jersey and Columbus, Ohio.</li>
+        </ul>
+        <p class="muted">Fall 2026 drives at Peck School, New Providence Middle School, a coffee shop in Jenkintown, Pennsylvania, and a Morris Township neighborhood helped keep these distributions stocked.</p>
+        <ul class="place-tags">
+          <li>Elizabeth, NJ</li>
+          <li>Morristown, NJ</li>
+          <li>Food banks and shelters in NJ</li>
+          <li>Columbus, OH</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="island">
+    <div class="program">
+      <div class="num" aria-hidden="true">2</div>
+      <div>
+        <h2>Teacher scholarships</h2>
+        <p>Jim was working on becoming a Language Arts teacher for middle and high school students. In his honor, Jim's Books has established a $1,000 teacher scholarship at two universities that connect his story:</p>
+        <ul>
+          <li><strong>Montclair State University</strong> in New Jersey.</li>
+          <li><strong>Capital University</strong> in Columbus, Ohio.</li>
+        </ul>
+        <p>The scholarship is to be awarded in <strong>spring 2027</strong>. It supports future teachers who will do the work Jim was preparing to do, putting books and stories in front of students every day.</p>
+        <p class="muted">Questions about the scholarship can go to <a href="mailto:jimsbooks2025@gmail.com?subject=Teacher%20scholarship%20question">jimsbooks2025@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="island">
+    <div class="program">
+      <div class="num" aria-hidden="true">3</div>
+      <div>
+        <h2>Tutoring and mentorship</h2>
+        <p>Reading opens doors, and so does a credential. Volunteer tutors with Jim's Books help students work toward two goals:</p>
+        <ul>
+          <li><strong>The GED</strong>, for students completing their high school equivalency.</li>
+          <li><strong>The ASVAB</strong>, the Armed Services Vocational Aptitude Battery, for students preparing for military service.</li>
+        </ul>
+        <p>Alongside tutoring, Vice President Kathleen Nagle leads a <strong>Zoom career mentorship program</strong>, connecting students with guidance on careers and next steps from wherever they are.</p>
+        <p class="muted">Interested in tutoring or mentoring, or in being connected with a tutor? <a href="mailto:jimsbooks2025@gmail.com?subject=Tutoring%20and%20mentorship">Email Jim's Books to start</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="island">
+    <div class="program">
+      <div class="num" aria-hidden="true">4</div>
+      <div>
+        <h2>Grief book lending library</h2>
+        <p>Jim's Books began in grief, and it makes room for other families walking through it. In partnership with <strong>Imagine a Center for Coping and Loss</strong>, Jim's Books supplies grief books through a lending library, so children and families coping with loss can find stories and resources that help.</p>
+        <p class="muted">This quiet program is close to the heart of why Jim's Books exists.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="island tinted">
+    <div class="cta-band">
+      <div>
+        <h2>Support a program directly</h2>
+        <p>When you give, you can direct your gift to new books, scholarship money, tutoring resources, or any program.</p>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <button class="btn" type="button" data-goto="donate">Donate</button>
+        <button class="btn secondary" type="button" data-goto="involved">Volunteer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="page" id="page-donate" aria-labelledby="donate-heading">
+  <div class="island">
+    <p class="eyebrow">Donate</p>
+    <h1 id="donate-heading" tabindex="-1">Give a child their next book</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">There are four real ways to give to Jim's Books. Pick the one that suits you, direct your gift if you like, and fill out the short donor form so you receive an acknowledgement letter for tax purposes.</p>
+    <div class="steps">
+      <div class="step">
+        <p class="step-num">Step 1</p>
+        <h3>Choose how to give</h3>
+        <p>PayPal, a check in the mail, or new children's books from the Amazon Wish List.</p>
+      </div>
+      <div class="step">
+        <p class="step-num">Step 2</p>
+        <h3>Direct your gift</h3>
+        <p>Say whether your gift should go to new books, scholarship money, tutoring resources, or any program.</p>
+      </div>
+      <div class="step">
+        <p class="step-num">Step 3</p>
+        <h3>Fill out the donor form</h3>
+        <p>The short Google Form records your gift so Jim's Books can send your acknowledgement letter.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="island">
+    <h2>Ways to give</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="give-grid">
+      <article class="give-card">
+        <h3>Give through PayPal</h3>
+        <p>Jim's Books accepts donations through PayPal. On the live site, this box holds their PayPal QR code and links straight to their PayPal, so you can give in a few taps.</p>
+        <div class="paypal-ph">
+          <span class="ph-label">Placeholder: PayPal QR code and link go here</span>
+          <div class="qr-box">Their PayPal QR code</div>
+          <p>Their official PayPal QR code or link is placed here on the live site. No PayPal address is shown in this prototype.</p>
+        </div>
+      </article>
+
+      <article class="give-card">
+        <h3>Mail a check or donation</h3>
+        <p>Prefer paper? Mail a check or donation to Jim's Books at the address below. A short note saying where you would like your gift directed is welcome.</p>
+        <address>
+          <strong>Jim's Books, Inc.</strong><br>
+          c/o Amy Nagle<br>
+          21 Pleasantville Road<br>
+          Basking Ridge, NJ 07920
+        </address>
+      </article>
+
+      <article class="give-card">
+        <h3>Record your gift</h3>
+        <p>However you give, please fill out the donor form. It records your donation so you receive an acknowledgement letter for tax purposes, and it is where you direct your gift to new books, scholarship money, tutoring resources, or any program.</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSddw9CFFEwpgPE93tHtwtvVaIOSUYtpRwSKFCgInVgo2A6a5Q/viewform?usp=sharing" target="_blank" rel="noopener noreferrer">Open the donor form</a>
+        <p class="muted" style="margin-top:10px; font-size:.92rem">Opens their Google Form in a new tab.</p>
+      </article>
+
+      <article class="give-card">
+        <h3>Send new children's books</h3>
+        <p>The Amazon Wish List holds new children's books chosen for the distributions. Books from the list ship to Amy Nagle, Board President, and go on to children through the monthly distributions and book grants.</p>
+        <a class="btn" href="https://www.amazon.com/hz/wishlist/ls/9O2677T01C2Q?ref_=wl_share" target="_blank" rel="noopener noreferrer">Open the Amazon Wish List</a>
+        <p class="muted" style="margin-top:10px; font-size:.92rem">Opens Amazon in a new tab.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="island">
+    <h2>Direct your gift</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p>Every gift helps, and you are welcome to say where yours should go. On the donor form, you can direct your gift to:</p>
+    <ul class="direct-list">
+      <li>New books for distributions and grants</li>
+      <li>Scholarship money for future teachers</li>
+      <li>Tutoring resources for students</li>
+      <li>Any program, where it is needed most</li>
+    </ul>
+    <p class="tax-note">Jim's Books, Inc. is a 501(c)(3) tax exempt organization, and donations are tax deductible. Please fill out the donor form above so you receive an acknowledgement letter for tax purposes. Questions about giving can go to <a href="mailto:jimsbooks2025@gmail.com?subject=Question%20about%20donating">jimsbooks2025@gmail.com</a>.</p>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="page" id="page-involved" aria-labelledby="involved-heading">
+  <div class="island">
+    <p class="eyebrow">Get Involved</p>
+    <h1 id="involved-heading" tabindex="-1">Many hands keep the shelves full</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Jim's Books runs on neighbors, students, and volunteers. However you would like to help, it starts with a short email. There is no signup form to wrestle with, just write and Amy and the board will take it from there.</p>
+    <div class="involve-grid">
+      <article class="involve-card">
+        <h3>Host a book drive</h3>
+        <p>Book drives are how the distributions stay stocked, and they fit almost anywhere. Fall 2026 drives included:</p>
+        <ul>
+          <li>An 8th grader's capstone project at Peck School in Morristown</li>
+          <li>A school-wide drive by the New Providence Middle School Student Services Club</li>
+          <li>A drop-off at White Horse Coffee and Creamery in Jenkintown, PA, hosted by Darcy Moore</li>
+          <li>A neighborhood drive in Morris Township, hosted by Emily Lewek</li>
+        </ul>
+        <p>A school, a neighborhood, a coffee shop, a workplace, or a scout troop can all host one. Email to talk through timing and drop-off.</p>
+        <a class="btn" href="mailto:jimsbooks2025@gmail.com?subject=I%20would%20like%20to%20host%20a%20book%20drive">Email about hosting a drive</a>
+      </article>
+
+      <article class="involve-card">
+        <h3>Volunteer at a book sorting event</h3>
+        <p>Donated books need sorting before they reach children. Volunteers gathered for a Book Sorting Party on Sunday, June 7, 2026, and sorting help is welcome as drives come in.</p>
+        <p>It is friendly, hands-on work: checking books, grouping them by age and interest, and packing them for the monthly distributions in Elizabeth and Morristown.</p>
+        <a class="btn" href="mailto:jimsbooks2025@gmail.com?subject=I%20would%20like%20to%20help%20sort%20books">Email about sorting books</a>
+      </article>
+
+      <article class="involve-card">
+        <h3>Tutor or mentor a student</h3>
+        <p>Volunteer tutors help students work toward their GED or ASVAB, the Armed Services Vocational Aptitude Battery. The Zoom career mentorship program, led by Vice President Kathleen Nagle, connects students with career guidance online.</p>
+        <p>If you have teaching, tutoring, or professional experience to share, Jim's Books would love to hear from you.</p>
+        <a class="btn" href="mailto:jimsbooks2025@gmail.com?subject=I%20would%20like%20to%20tutor%20or%20mentor">Email about tutoring or mentoring</a>
+      </article>
+
+      <article class="involve-card">
+        <h3>Donate books</h3>
+        <p>Two ways to put books directly into the pipeline:</p>
+        <ul>
+          <li>Order new children's books from the <a href="https://www.amazon.com/hz/wishlist/ls/9O2677T01C2Q?ref_=wl_share" target="_blank" rel="noopener noreferrer">Amazon Wish List</a>, shipped to Amy Nagle, Board President.</li>
+          <li>Email first about books you already have, so drop-off can be arranged and the books are a good fit for the distributions.</li>
+        </ul>
+        <a class="btn secondary" href="mailto:jimsbooks2025@gmail.com?subject=I%20have%20books%20to%20donate">Email about donating books</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="island tinted">
+    <div class="cta-band">
+      <div>
+        <h2>Not sure where you fit?</h2>
+        <p>Write anyway. Tell Jim's Books a little about yourself and what you have in mind, and they will point you to the right place.</p>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <a class="btn" href="mailto:jimsbooks2025@gmail.com?subject=Getting%20involved%20with%20Jim's%20Books">Email jimsbooks2025@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="page" id="page-faq" aria-labelledby="faq-heading">
+  <div class="island">
+    <p class="eyebrow">FAQ</p>
+    <h1 id="faq-heading" tabindex="-1">Questions, answered plainly</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="faq">
+      <details>
+        <summary>How do I donate books?</summary>
+        <div class="answer">
+          <p>The simplest way is the <a href="https://www.amazon.com/hz/wishlist/ls/9O2677T01C2Q?ref_=wl_share" target="_blank" rel="noopener noreferrer">Amazon Wish List</a> of new children's books, which ship to Amy Nagle, Board President. If you already have books to give, email <a href="mailto:jimsbooks2025@gmail.com?subject=I%20have%20books%20to%20donate">jimsbooks2025@gmail.com</a> first so drop-off can be arranged and the books are a good fit. Schools, neighborhoods, and businesses can also host a book drive, as several did in fall 2026.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Where do the books go?</summary>
+        <div class="answer">
+          <p>Books are distributed monthly at St. Joseph's Social Service Center in Elizabeth and the Interfaith Food Pantry in Morristown. Jim's Books also provides book grants to food banks and shelters in New Jersey and Columbus, Ohio, and supplies grief books through a lending library in partnership with Imagine a Center for Coping and Loss.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do the teacher scholarships work?</summary>
+        <div class="answer">
+          <p>A $1,000 teacher scholarship has been established in honor of Jim Nagle at Montclair State University in New Jersey and Capital University in Columbus, Ohio. It is to be awarded in spring 2027, supporting future teachers like the Language Arts teacher Jim was working to become. For questions, email <a href="mailto:jimsbooks2025@gmail.com?subject=Teacher%20scholarship%20question">jimsbooks2025@gmail.com</a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I volunteer or host a book drive?</summary>
+        <div class="answer">
+          <p>Email <a href="mailto:jimsbooks2025@gmail.com?subject=Getting%20involved%20with%20Jim's%20Books">jimsbooks2025@gmail.com</a> and say what you have in mind. Volunteers help at book sorting events, tutor students working toward a GED or ASVAB, and mentor through the Zoom career mentorship program. Book drives have been hosted by a student capstone project, a middle school club, a coffee shop, and a neighborhood, so there is a shape that fits almost anyone.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Are donations tax deductible?</summary>
+        <div class="answer">
+          <p>Yes. Jim's Books, Inc. is a 501(c)(3) tax exempt organization, and donations are tax deductible. Please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSddw9CFFEwpgPE93tHtwtvVaIOSUYtpRwSKFCgInVgo2A6a5Q/viewform?usp=sharing" target="_blank" rel="noopener noreferrer">donor form</a> when you give, so you receive an acknowledgement letter for tax purposes. The form is also where you can direct your gift to new books, scholarship money, tutoring resources, or any program.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I give money?</summary>
+        <div class="answer">
+          <p>Through PayPal, using the QR code on the Jim's Books site, or by mailing a check or donation to Jim's Books, Inc., c/o Amy Nagle, 21 Pleasantville Road, Basking Ridge, NJ 07920. The <button class="text-link" type="button" data-goto="donate">Donate page</button> walks through every path step by step.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I contact Jim's Books?</summary>
+        <div class="answer">
+          <p>Email <a href="mailto:jimsbooks2025@gmail.com">jimsbooks2025@gmail.com</a>, write to Jim's Books, Inc., c/o Amy Nagle, 21 Pleasantville Road, Basking Ridge, NJ 07920, or follow along on Instagram at <a href="https://www.instagram.com/jimsbooks2025/" target="_blank" rel="noopener noreferrer">@jimsbooks2025</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="page-contact" aria-labelledby="contact-heading">
+  <div class="island">
+    <p class="eyebrow">Contact</p>
+    <h1 id="contact-heading" tabindex="-1">Say hello</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Questions about donating, volunteering, hosting a drive, or the scholarships are all welcome. Email is the best way to reach Jim's Books.</p>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <h3>Email</h3>
+        <p>For donations, volunteering, book drives, tutoring, and everything else.</p>
+        <a href="mailto:jimsbooks2025@gmail.com">jimsbooks2025@gmail.com</a>
+      </article>
+      <article class="contact-card">
+        <h3>Mail</h3>
+        <p>Checks, donations, and letters can be mailed to:</p>
+        <address>
+          <strong>Jim's Books, Inc.</strong><br>
+          c/o Amy Nagle<br>
+          21 Pleasantville Road<br>
+          Basking Ridge, NJ 07920
+        </address>
+      </article>
+      <article class="contact-card">
+        <h3>Instagram</h3>
+        <p>Follow book drives, distributions, and news as it happens.</p>
+        <a href="https://www.instagram.com/jimsbooks2025/" target="_blank" rel="noopener noreferrer">@jimsbooks2025 on Instagram</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="island tinted">
+    <div class="cta-band">
+      <div>
+        <h2>Ready to help?</h2>
+        <p>Give through the Donate page, or write about hosting a drive, sorting books, or tutoring a student.</p>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <button class="btn" type="button" data-goto="donate">Donate</button>
+        <button class="btn secondary" type="button" data-goto="involved">Get involved</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTYPE NOTES -->
+<section class="page" id="page-prototype-notes" aria-labelledby="notes-heading">
+  <div class="island">
+    <p class="eyebrow">For review</p>
+    <h1 id="notes-heading" tabindex="-1">What this prototype changes</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">This prototype rebuilds the Jim's Books Google Sites page as a full website with its own pages for the story, the programs, donating, getting involved, questions, and contact. Nothing here replaces the official site yet. It is a concept to review, correct, and react to.</p>
+    <div class="compare">
+      <div class="col">
+        <h3>On the current Google Sites page</h3>
+        <ul>
+          <li>Content lives on a general purpose Google Sites layout, with limited room for Jim's story and the board.</li>
+          <li>Giving paths are scattered: a PayPal QR code, mailed checks, a Google Form, and an Amazon Wish List each sit in different places.</li>
+          <li>Recent book drives and activity are shared mainly through Instagram, so a first time visitor can miss how active the work is.</li>
+          <li>Programs like tutoring, mentorship, and the grief book lending library are easy to overlook.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>In this prototype</h3>
+        <ul>
+          <li>Seven clear pages with a shared header and footer, a collapsible menu, and a Donate button always in reach.</li>
+          <li>One Donate page that walks through all four real giving paths in steps, including directing a gift and the donor form for the acknowledgement letter.</li>
+          <li>Jim's Story told with care on its own page, with the full board and short bios.</li>
+          <li>Fall 2026 drives and recent activity on the home page, so new visitors see the work in motion.</li>
+          <li>A Get Involved page built from real examples: school, neighborhood, and coffee shop drives, sorting events, tutoring, and mentoring, all starting with one email.</li>
+          <li>An FAQ that answers the questions donors and volunteers actually ask, in plain words.</li>
+          <li>Light mode by default with a dark mode toggle, and a layout that works cleanly on phones.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:20px">Placeholders to swap before anything goes live: the official logo file in the header, photos of Jim, Amy, distributions, sorting events, and book drives, board headshots if wanted, and the PayPal QR code or link on the Donate page. All facts, links, and contact details in this prototype come from the Jim's Books Google Sites pages and their Fall 2026 newsletter, checked December 27, 2026.</p>
+    <div class="hero-actions">
+      <button class="btn" type="button" data-goto="home">Back to the home page</button>
+      <button class="btn secondary" type="button" data-goto="donate">Review the Donate page</button>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>Jim's Books, Inc.</h3>
+      <p>A registered nonprofit in Basking Ridge, New Jersey, encouraging literacy by providing scholarships, tutoring, and book grants for children. Founded by Amy Nagle in memory of her son Jim.</p>
+      <p>Placeholder wordmark above. Their official logo file goes in the header on the live site.</p>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul>
+        <li><button class="footer-link" type="button" data-goto="home">Home</button></li>
+        <li><button class="footer-link" type="button" data-goto="story">Jim's Story</button></li>
+        <li><button class="footer-link" type="button" data-goto="programs">Programs</button></li>
+        <li><button class="footer-link" type="button" data-goto="donate">Donate</button></li>
+        <li><button class="footer-link" type="button" data-goto="involved">Get Involved</button></li>
+        <li><button class="footer-link" type="button" data-goto="faq">FAQ</button></li>
+        <li><button class="footer-link" type="button" data-goto="contact">Contact</button></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:jimsbooks2025@gmail.com">jimsbooks2025@gmail.com</a></li>
+        <li>Jim's Books, Inc.<br>c/o Amy Nagle<br>21 Pleasantville Road<br>Basking Ridge, NJ 07920</li>
+        <li><a href="https://www.instagram.com/jimsbooks2025/" target="_blank" rel="noopener noreferrer">Instagram: @jimsbooks2025</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Prototype concept for review. Not the official Jim's Books site yet.</p>
+    <p>Photos and logo are placeholders to swap with their own.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var pages = ["home", "story", "programs", "donate", "involved", "faq", "contact", "prototype-notes"];
+  var nav = document.getElementById("mainNav");
+  var menuToggle = document.getElementById("menuToggle");
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "Close site menu" : "Open site menu");
+  }
+  menuToggle.addEventListener("click", function () {
+    setMenu(!nav.classList.contains("open"));
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+
+  function showPage(name, moveFocus) {
+    if (pages.indexOf(name) === -1) { name = "home"; }
+    pages.forEach(function (page) {
+      var section = document.getElementById("page-" + page);
+      if (section) { section.classList.toggle("active", page === name); }
+    });
+    var navButtons = nav.querySelectorAll("button[data-goto]");
+    navButtons.forEach(function (button) {
+      if (button.getAttribute("data-goto") === name) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+    setMenu(false);
+    try {
+      history.replaceState(null, "", "#" + name);
+    } catch (err) {
+      /* Hash update is a nicety only. Page switching already happened. */
+    }
+    window.scrollTo(0, 0);
+    if (moveFocus) {
+      var heading = document.querySelector("#page-" + name + " h1");
+      if (heading) { heading.focus({ preventScroll: true }); }
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-goto]");
+    if (!trigger) { return; }
+    event.preventDefault();
+    showPage(trigger.getAttribute("data-goto"), true);
+  });
+
+  var themeToggle = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+  themeToggle.addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+  });
+
+  var start = (window.location.hash || "").replace("#", "");
+  showPage(pages.indexOf(start) !== -1 ? start : "home", false);
+})();
+</script>
+</body>
+</html>
